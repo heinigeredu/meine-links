@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Meine Links</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml"><meta name="theme-color" content="#2f80c7">
+<style>
+:root{--bg:#eef3f8;--card:#fff;--ink:#14283a;--mut:#6a7f92;--acc:#2f80c7;--u:92px}
+html[data-dark]{--bg:#101a24;--card:#1a2733;--ink:#e8eff5;--mut:#8da3b5}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.4 system-ui,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);min-height:100vh}
+header{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:10px 12px;position:sticky;top:0;background:var(--bg);z-index:5}
+header h1{font-size:16px;margin:0;white-space:nowrap}
+header #q{flex:1;min-width:120px;padding:7px 10px;border-radius:10px;border:1px solid #8aa6;background:var(--card);color:var(--ink);font:inherit}
+#qa{display:flex;gap:8px;margin:0 12px 8px}#qa input{flex:1;min-width:0;padding:9px 10px;border-radius:10px;border:2px solid var(--acc);background:var(--card);color:var(--ink);font:inherit}#qa button{border:0;border-radius:10px;padding:8px 12px;background:var(--acc);color:#fff;cursor:pointer;font:inherit;white-space:nowrap}
+header button{border:0;background:var(--card);color:var(--ink);border-radius:10px;padding:6px 10px;cursor:pointer;box-shadow:0 1px 4px #0002;font:inherit;white-space:nowrap}
+#grid{padding:4px 12px 90px}
+.gr{display:grid;grid-template-columns:repeat(auto-fill,minmax(var(--u),1fr));grid-auto-rows:var(--u);grid-auto-flow:dense;gap:10px;margin-bottom:6px}
+.gr.empty{display:block;min-height:44px;border:2px dashed #8a9fb055;border-radius:14px;color:var(--mut);text-align:center;padding:10px;font-size:12px}
+.gr.over{outline:3px dashed var(--acc);outline-offset:2px}
+.t{position:relative;border-radius:18px;overflow:hidden;cursor:pointer;color:#fff;text-decoration:none;box-shadow:0 2px 8px #0003;display:flex;align-items:flex-end;transition:transform .15s,box-shadow .15s;user-select:none}
+.t:hover{transform:translateY(-3px);box-shadow:0 8px 18px #0004}
+.t.s1{grid-column:span 1;grid-row:span 1}.t.s2{grid-column:span 2;grid-row:span 1}.t.s3{grid-column:span 2;grid-row:span 2}
+.t .bg{position:absolute;inset:0}
+.t .big{position:absolute;right:-6px;top:-14px;font-size:84px;font-weight:800;opacity:.18;line-height:1}
+.t img.ic{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);width:44%;max-width:72px;aspect-ratio:1;border-radius:14px;background:#fff;padding:5px;object-fit:contain;box-shadow:0 2px 8px #0004}
+.t .emo{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);font-size:34px;line-height:1;filter:drop-shadow(0 2px 4px #0006)}
+.t.s3 img.ic{max-width:110px}
+.t span.n{position:relative;width:100%;padding:18px 8px 6px;background:linear-gradient(transparent,#0008);font-weight:600;font-size:13px;text-align:center;text-shadow:0 1px 3px #0008;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.t .ctl{position:absolute;top:4px;left:4px;display:none;gap:3px}
+.t:hover .ctl,.ln:hover .ctl{display:flex}
+.ctl b{background:#000a;color:#fff;border-radius:8px;padding:2px 6px;font-size:12px;cursor:pointer;font-weight:500}
+.t.over{outline:3px dashed #fff;outline-offset:-6px}
+/* Linien / Kategorien */
+.ln{position:relative;display:flex;align-items:center;gap:10px;margin:14px 0 8px;cursor:grab;min-height:26px;user-select:none}
+.ln:first-child{margin-top:2px}
+.ln .lt{font-weight:700;font-size:14px;white-space:nowrap;cursor:pointer}
+.ln .fold{font-size:12px;cursor:pointer;width:14px;text-align:center}
+.ln .rule{flex:1;height:0;min-width:20px}
+.ln .ctl{display:none;gap:3px;margin-left:2px}
+.ln.over{outline:3px dashed var(--acc);outline-offset:2px;border-radius:8px}
+#toast{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);background:#000c;color:#fff;padding:8px 14px;border-radius:12px;font-size:13px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:20;max-width:90vw;text-align:center}
+#toast.on{opacity:1}
+body.filedrag::after{content:"⬇ Hier loslassen: Programm-Verknüpfung, Link oder Bild";position:fixed;inset:8px;border:3px dashed var(--acc);border-radius:18px;background:#2f80c71f;color:var(--acc);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px;text-align:center;padding:20px;z-index:30;pointer-events:none}
+dialog{border:0;border-radius:16px;padding:18px;width:min(92vw,380px);background:var(--card);color:var(--ink);box-shadow:0 10px 40px #0006}
+dialog::backdrop{background:#0006}
+dialog label{display:block;margin:8px 0 2px;font-size:12px;color:var(--mut)}
+dialog input,dialog select{width:100%;padding:8px;border-radius:8px;border:1px solid #8aa;background:var(--bg);color:var(--ink);font:inherit}
+dialog input[type=color]{padding:2px;height:36px}
+dialog .row{display:flex;gap:8px;margin-top:14px;justify-content:flex-end}
+dialog .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+dialog button{border:0;border-radius:10px;padding:8px 12px;cursor:pointer;font:inherit;background:var(--bg);color:var(--ink)}
+dialog button.p{background:var(--acc);color:#fff}dialog button.d{color:#d33}
+dialog p{font-size:12.5px;color:var(--mut);margin:10px 0 6px}
+#lprev{margin-top:12px;padding:6px 0}
+#arcl{max-height:50vh;overflow:auto}
+.ai{display:flex;align-items:center;gap:8px;padding:7px 0;border-top:1px solid #8a9fb033}
+.ai .an{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ai small{color:var(--mut)}
+.ai button{padding:4px 8px;font-size:12px}
+.ai .tag{width:10px;height:10px;border-radius:50%;flex:none}
+/* Link-Verzeichnis */
+#dir{margin:0 12px 10px;background:var(--card);border-radius:16px;box-shadow:0 1px 6px #0002;padding:8px 10px}
+.dh{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.dh b{font-size:14px}.dh .dmx{flex:1;color:var(--mut);font-size:12px;min-width:120px}
+.dh button{border:0;background:var(--bg);color:var(--ink);border-radius:8px;padding:3px 8px;cursor:pointer;font:inherit;font-size:12px}
+.dgs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:8px}
+.dg{border:1px solid #8a9fb044;border-radius:12px;padding:6px 8px;min-height:60px}
+.dg.over{outline:3px dashed var(--acc);outline-offset:1px;background:#2f80c71a}
+.dgh{display:flex;align-items:center;gap:6px;font-weight:700;margin-bottom:4px}.dgh .dgn{cursor:pointer}.dgh small{color:var(--mut);font-weight:400}.dgh .dgx{margin-left:auto;cursor:pointer;color:var(--mut);font-size:12px;opacity:0}.dg:hover .dgx{opacity:1}
+.dl{display:flex;align-items:center;gap:6px;padding:2px 0;cursor:grab}.dl img{width:16px;height:16px;flex:none}.dl a{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink);text-decoration:none;font-size:13px}.dl a:hover{text-decoration:underline;color:var(--acc)}
+.dl b{display:none;cursor:pointer;font-size:11px;color:var(--mut)}.dl:hover b{display:inline}
+.dgp{color:var(--mut);font-size:12px;padding:6px 0}
+#syb{margin:0 12px 8px}#syb button{width:100%;border:0;border-radius:10px;padding:8px;background:#e8a317;color:#000;font:inherit;cursor:pointer}
+dialog textarea{width:100%;min-height:74px;padding:8px;border-radius:8px;border:1px solid #8aa;background:var(--bg);color:var(--ink);font:12px/1.3 ui-monospace,Consolas,monospace;resize:vertical}
+.hint{font-size:12px;color:var(--mut);padding:0 12px 10px}
+</style></head><body>
+<header><h1>⭐ Meine Links</h1><input id="q" type="search" placeholder="🔍 Suchen …" autocomplete="off"><button id="add" title="Neue Kachel">＋ Neu</button><button id="addl" title="Neue Linie / Kategorie">＋ Linie</button><button id="arc" title="Archiv (gelöschte Kacheln und Linien)">🗑 <span id="arcn">0</span></button><button id="dk" title="Hell/Dunkel">🌓</button><button id="more" title="Sicherung und Hilfe">⋯</button></header>
+<form id="qa"><input id="lu" type="text" placeholder="🔗 Link hier einfügen (Strg+V) …" autocomplete="off" inputmode="url"><button class="p">＋ Hinzufügen</button></form>
+<div id="syb" hidden></div>
+<section id="dir"></section>
+<div id="grid"></div>
+<div class="hint">Programme: Verknüpfung vom Desktop <b>ins Fenster ziehen</b> · Bild auf eine Kachel ziehen = eigenes Symbol · Kacheln und Linien mit der Maus verschieben · beim Darüberfahren: <b>⇔</b> Grösse, <b>✎</b> bearbeiten, <b>✕</b> löschen · Fenster am Rand ziehen = Grösse ändern</div>
+<div id="toast"></div>
+<dialog id="dlg"><form method="dialog" id="f"><h3 style="margin:0 0 4px" id="dt">Kachel</h3>
+<label>Name</label><input id="fn" required><label>Adresse (https://… oder Dateipfad file:///…)</label><input id="fu" placeholder="leer lassen bei Programmen">
+<label>Programm-Verknüpfung (Name der .lnk-Datei auf dem Desktop / im Startmenü)</label><input id="fa" placeholder="z. B. Anki.lnk">
+<label>Eigenes Bild (Adresse, leer = automatisch)</label><input id="fi" placeholder="https://…/bild.png">
+<div class="row"><button type="button" class="d" id="fd">Löschen</button><button type="button" id="fc">Abbrechen</button><button class="p">Speichern</button></div></form></dialog>
+<dialog id="dl"><form method="dialog" id="fl2"><h3 style="margin:0 0 4px" id="ldt">Linie</h3>
+<label>Beschriftung (Kategorie, darf leer sein)</label><input id="ln_n">
+<div class="two"><div><label>Farbe</label><input id="ln_c" type="color" value="#2f80c7"></div><div><label>Dicke</label><select id="ln_w"><option value="1">dünn</option><option value="2" selected>normal</option><option value="4">dick</option><option value="6">extra dick</option></select></div></div>
+<label>Stil</label><select id="ln_s"><option value="solid">durchgezogen</option><option value="dashed">gestrichelt</option><option value="dotted">gepunktet</option><option value="double">doppelt</option></select>
+<div id="lprev"></div>
+<div class="row"><button type="button" class="d" id="ld">Löschen</button><button type="button" id="lc">Abbrechen</button><button class="p">Speichern</button></div></form></dialog>
+<dialog id="dsh" style="width:min(94vw,460px)"><h3 style="margin:0 0 4px">🔗 Teilen &amp; Einlesen</h3>
+<label>Zum Verschicken (WhatsApp, Teams, Mail)</label><textarea id="shO" readonly></textarea>
+<div class="row" style="margin-top:6px;justify-content:flex-start"><button id="shcl">Link kopieren</button><button id="shcc">Code kopieren</button></div>
+<label>Erhaltenen Link oder Code hier einfügen</label><textarea id="shI"></textarea>
+<div class="row"><button id="shm" class="p">Zusammenführen</button><button id="shr">Ersetzen</button><button id="shx">Schliessen</button></div></dialog>
+<dialog id="da"><h3 style="margin:0 0 4px">🗑 Archiv</h3><p style="margin:0 0 8px">Hier liegt, was du gelöscht hast. Erst ein zweites Löschen hier entfernt es endgültig.</p><div id="arcl"></div>
+<div class="row"><button class="d" id="arcx">Archiv leeren</button><button id="arcc">Schliessen</button></div></dialog>
+<dialog id="dm"><h3 style="margin:0 0 8px">Sicherung und Hilfe</h3>
+<div class="row" style="justify-content:flex-start;flex-wrap:wrap;margin-top:0"><button id="ex">⬇ Exportieren</button><button id="im">⬆ Einlesen</button></div>
+<p><b>☁ Sync zwischen Computern:</b> Wähle eine Datei in deinem OneDrive-Ordner (z. B. <i>meine-links-daten.json</i>) und verbinde auf jedem Computer dieselbe Datei. Änderungen werden automatisch abgeglichen (die neuere Version gewinnt).</p>
+<div class="row" style="justify-content:flex-start;flex-wrap:wrap;margin-top:0"><button id="syc">☁ Mit Datei verbinden</button><button id="syx">Trennen</button><button id="sh">🔗 Teilen / Einlesen</button></div><p id="syS" style="margin-top:4px"></p>
+<p><b>Programme starten:</b> Einmalig die Datei <i>Programme-starten-einrichten.ps1</i> (im Ordner dieser Seite) ausführen: Rechtsklick → «Mit PowerShell ausführen». Danach öffnen Programm-Kacheln mit einem Klick (beim ersten Mal im Fenster «Immer erlauben» wählen).</p>
+<div class="row"><button id="cl">Schliessen</button></div><input type="file" id="fl" accept=".json" hidden></dialog>
+<script>
+const K="meine-links-v1",$=id=>document.getElementById(id);
+const STD=[["Gmail","https://mail.google.com"],["Outlook","https://outlook.office.com"],["Classnet","https://classnet.ch/#organizer"],["Eventfrog","https://eventfrog.ch"],["Ticketcorner","https://www.ticketcorner.ch"],["YouTube","https://www.youtube.com"],["Google Maps","https://maps.google.com"],["SBB","https://www.sbb.ch"]];
+let L=JSON.parse(localStorage.getItem(K)||"null")||STD.map(([n,u],i)=>({id:"s"+i,t:"tile",n,u,s:1,i:""}));
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(L))}catch(e){toast("Speichern nicht möglich (Speicher voll?)")}touch()};
+const host=u=>{try{return new URL(u).hostname.replace(/^www\./,"")}catch(e){return ""}};
+const hue=s=>{let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))%360;return h};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const uid=()=>"t"+Date.now()+Math.random().toString(36).slice(2,6);
+const isLine=x=>x&&x.t==="line";
+let dragId=null,editId=null,editLineId=null,tt;
+function toast(m){const e=$("toast");e.textContent=m;e.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>e.classList.remove("on"),3500)}
+
+/* ---------- Hilfen für Reihenfolge ---------- */
+function endIdx(afterId){let i=afterId?L.findIndex(x=>x.id===afterId)+1:0;while(i<L.length&&!isLine(L[i]))i++;return i}
+function blockOf(id){const s=L.findIndex(x=>x.id===id);let e=s+1;while(e<L.length&&!isLine(L[e]))e++;return [s,e]}
+function moveItem(id,targetId){
+ const m=L.find(x=>x.id===id),tg=L.find(x=>x.id===targetId);if(!m||!tg||m===tg)return;
+ if(isLine(m)){ // ganze Kategorie mit ihren Kacheln
+  const [s,e]=blockOf(id);const blk=L.splice(s,e-s);
+  let at;if(isLine(tg))at=L.findIndex(x=>x.id===targetId);else{let j=L.findIndex(x=>x.id===targetId);while(j>=0&&!isLine(L[j]))j--;at=j<0?0:j}
+  L.splice(at,0,...blk);
+ }else{
+  const f=L.findIndex(x=>x.id===id);L.splice(f,1);
+  let i=L.findIndex(x=>x.id===targetId);if(isLine(tg))i+=1;L.splice(i,0,m);
+ }
+ save();draw();
+}
+function moveToEnd(id,afterId){const m=L.find(x=>x.id===id);if(!m||isLine(m))return;L.splice(L.indexOf(m),1);L.splice(endIdx(afterId),0,m);save();draw()}
+
+/* ---------- Zeichnen ---------- */
+function tileEl(t){
+ const h=host(t.u)||t.n,hu=hue(h),a=document.createElement("a");a.className="t s"+(t.s||1);
+ if(t.app){a.href="#"}else{a.href=t.u;a.target="_blank";a.rel="noopener"}
+ a.draggable=true;a.dataset.id=t.id;
+ const fav=t.i||(!t.app&&host(t.u)?"https://www.google.com/s2/favicons?domain="+host(t.u)+"&sz=128":"");
+ a.innerHTML='<div class="bg" style="background:linear-gradient(135deg,hsl('+hu+' 70% 45%),hsl('+((hu+40)%360)+' 75% 32%))"></div><div class="big">'+esc((t.n[0]||"?").toUpperCase())+'</div>'+(fav?'<img class="ic" alt="" src="'+esc(fav)+'" onerror="this.remove()">':(t.app?'<div class="emo">🖥️</div>':''))+'<span class="n">'+esc(t.n)+'</span><div class="ctl"><b data-a="s" title="Grösse">⇔</b><b data-a="e" title="Bearbeiten">✎</b><b data-a="d" title="Löschen">✕</b></div>';
+ a.onclick=e=>{const b=e.target.closest("[data-a]");
+  if(!b){if(t.app){e.preventDefault();launch(t.app)}return}
+  e.preventDefault();const x=b.dataset.a;
+  if(x==="s"){t.s=((t.s||1)%3)+1;save();draw()}
+  if(x==="e")edit(t.id);
+  if(x==="d")trash(t.id)};
+ a.ondragstart=e=>{dragId=t.id;e.dataTransfer.effectAllowed="move";e.dataTransfer.setData("text/x-tile",t.id)};
+ a.ondragover=e=>{if(dragId){e.preventDefault();a.classList.add("over")}};a.ondragleave=()=>a.classList.remove("over");
+ a.ondrop=e=>{a.classList.remove("over");if(!dragId)return;e.preventDefault();e.stopPropagation();const d=dragId;dragId=null;moveItem(d,t.id)};
+ a.ondragend=()=>{dragId=null;document.querySelectorAll(".over").forEach(x=>x.classList.remove("over"))};
+ return a}
+function lineEl(t){
+ const c=t.c||"#2f80c7",w=+t.w||2,st=t.st||"solid",d=document.createElement("div");d.className="ln";d.draggable=true;d.dataset.id=t.id;
+ d.innerHTML='<span class="fold" style="color:'+esc(c)+'">'+(t.fold?"▸":"▾")+'</span>'+(t.n?'<span class="lt" style="color:'+esc(c)+'">'+esc(t.n)+'</span>':'')+'<i class="rule" style="border-top:'+(st==="double"?Math.max(w,3):w)+'px '+esc(st)+' '+esc(c)+'"></i><div class="ctl"><b data-a="e" title="Linie gestalten">✎</b><b data-a="d" title="Löschen">✕</b></div>';
+ d.onclick=e=>{const b=e.target.closest("[data-a]");
+  if(b){if(b.dataset.a==="e")editLine(t.id);else trash(t.id);return}
+  if(e.target.closest(".lt,.fold")){t.fold=!t.fold;save();draw()}};
+ d.ondragstart=e=>{dragId=t.id;e.dataTransfer.effectAllowed="move";e.dataTransfer.setData("text/x-tile",t.id)};
+ d.ondragover=e=>{if(dragId){e.preventDefault();d.classList.add("over")}};d.ondragleave=()=>d.classList.remove("over");
+ d.ondrop=e=>{d.classList.remove("over");if(!dragId)return;e.preventDefault();e.stopPropagation();const x=dragId;dragId=null;moveItem(x,t.id)};
+ d.ondragend=()=>{dragId=null;document.querySelectorAll(".over").forEach(x=>x.classList.remove("over"))};
+ return d}
+function grEl(items,afterId){
+ const g=document.createElement("div");g.className="gr"+(items.length?"":" empty");g.dataset.after=afterId||"";
+ if(items.length)items.forEach(t=>g.appendChild(tileEl(t)));else g.textContent="Kacheln hierher ziehen";
+ g.ondragover=e=>{if(dragId&&!isLine(L.find(x=>x.id===dragId))){e.preventDefault();g.classList.add("over")}};g.ondragleave=e=>{if(e.target===g)g.classList.remove("over")};
+ g.ondrop=e=>{g.classList.remove("over");if(!dragId)return;e.preventDefault();e.stopPropagation();const x=dragId;dragId=null;moveToEnd(x,afterId||"")};
+ return g}
+function draw(){
+ const g=$("grid");g.innerHTML="";const q=$("q").value.trim().toLowerCase();
+ if(q){const m=L.filter(x=>!isLine(x)&&((x.n+" "+(x.u||"")+" "+(x.app||"")).toLowerCase().includes(q)));const e=grEl(m,"");if(!m.length)e.textContent="Nichts gefunden";g.appendChild(e);return}
+ const cats=[{line:null,items:[]}];L.forEach(x=>isLine(x)?cats.push({line:x,items:[]}):cats[cats.length-1].items.push(x));
+ cats.forEach(c=>{
+  if(!c.line&&!c.items.length&&cats.length>1)return;
+  if(c.line)g.appendChild(lineEl(c.line));
+  if(c.line&&c.line.fold)return;
+  g.appendChild(grEl(c.items,c.line?c.line.id:""))})}
+
+/* ---------- Archiv (1. Löschen = ins Archiv, 2. Löschen = endgültig) ---------- */
+let AR=[];try{AR=JSON.parse(localStorage.getItem(K+"-arch")||"[]")}catch(e){}
+const saveAr=()=>{try{localStorage.setItem(K+"-arch",JSON.stringify(AR))}catch(e){toast("Archiv konnte nicht gespeichert werden")}touch()};
+const updArc=()=>{$("arcn").textContent=AR.length};
+function trash(id){const t=L.find(x=>x.id===id);if(!t)return;AR.push({...t,del:Date.now(),pos:L.indexOf(t)});L=L.filter(x=>x.id!==id);save();saveAr();updArc();draw();toast("«"+(t.n||"Linie")+"» ins Archiv verschoben (🗑 oben rechts)")}
+function renderArc(){const b=$("arcl");if(!AR.length){b.innerHTML="<p>Das Archiv ist leer.</p>";return}
+ b.innerHTML=AR.map((x,i)=>'<div class="ai"><span class="tag" style="background:'+(isLine(x)?esc(x.c||"#2f80c7"):"hsl("+hue(host(x.u)||x.n)+" 70% 45%)")+'"></span><span class="an">'+esc(x.n||"(Linie ohne Name)")+' <small>'+(isLine(x)?"Linie":x.t==="dlink"?"Verzeichnis-Link":(x.app?"Programm":"Kachel"))+" · "+new Date(x.del||Date.now()).toLocaleDateString("de-CH")+'</small></span><button data-r="'+i+'">↩ Zurück</button><button class="d" data-x="'+i+'">✕ Endgültig</button></div>').reverse().join("")}
+$("arc").onclick=()=>{renderArc();$("da").showModal()};$("arcc").onclick=()=>$("da").close();
+$("arcl").onclick=e=>{const b=e.target.closest("button");if(!b)return;
+ if(b.dataset.r!=null){const it=AR.splice(+b.dataset.r,1)[0];if(it.t==="dlink"){delete it.del;restoreLink(it);saveAr();updArc();renderArc();return}const p=Number.isInteger(it.pos)?Math.min(it.pos,L.length):L.length;delete it.del;delete it.pos;if(L.some(x=>x.id===it.id))it.id=uid();L.splice(p,0,it);save();saveAr();updArc();draw();renderArc();toast("«"+(it.n||"Linie")+"» wiederhergestellt (an der alten Stelle)")}
+ else if(b.dataset.x!=null){const it=AR[+b.dataset.x];if(it&&confirm("«"+(it.n||"Linie")+"» endgültig löschen?\nDas kann nicht rückgängig gemacht werden.")){AR.splice(+b.dataset.x,1);saveAr();updArc();renderArc()}}};
+$("arcx").onclick=()=>{if(AR.length&&confirm("Das ganze Archiv ("+AR.length+" Einträge) endgültig löschen?\nDas kann nicht rückgängig gemacht werden.")){AR=[];saveAr();updArc();renderArc()}};
+
+/* ---------- Link-Verzeichnis (Schule / Privat) ---------- */
+let READY=false;
+let D=[];try{D=JSON.parse(localStorage.getItem(K+"-dir")||"null")||[]}catch(e){}
+if(!D.length)D=[{id:"d_schule",n:"Schule",l:[]},{id:"d_privat",n:"Privat",l:[]}];
+const saveD=()=>{try{localStorage.setItem(K+"-dir",JSON.stringify(D))}catch(e){toast("Verzeichnis konnte nicht gespeichert werden")}touch()};
+let dragLk=null;
+function htmlTitle(dt){try{const h=dt.getData("text/html"),m=h&&h.match(/<a\b[^>]*>([\s\S]*?)<\/a>/i);if(m){const t=m[1].replace(/<[^>]*>/g,"").replace(/\s+/g," ").trim();if(t)return t}}catch(e){}return ""}
+function dirAdd(gid,u,title){u=u.trim();if(!/^https?:\/\//i.test(u))return false;const G=D.find(x=>x.id===gid)||D[0];
+ if(D.some(g=>g.l.some(l=>l.u===u))){toast("Dieser Link ist schon im Verzeichnis");return false}
+ G.l.push({id:uid(),n:(title||nameOf(u)).slice(0,70),u});saveD();drawDir();toast("✔ In «"+G.n+"» abgelegt");return true}
+function trashLink(gid,id){const G=D.find(x=>x.id===gid),l=G&&G.l.find(x=>x.id===id);if(!l)return;AR.push({id:l.id,t:"dlink",n:l.n,u:l.u,g:gid,del:Date.now()});G.l=G.l.filter(x=>x.id!==id);saveD();saveAr();updArc();drawDir();toast("«"+l.n+"» ins Archiv verschoben (🗑)")}
+function restoreLink(it){const G=D.find(x=>x.id===it.g)||D[0];G.l.push({id:it.id,n:it.n,u:it.u});saveD();drawDir();toast("«"+it.n+"» wiederhergestellt in «"+G.n+"»")}
+function drawDir(){
+ const el=$("dir"),open=localStorage.getItem(K+"-diropen")!=="0";el.innerHTML="";
+ const h=document.createElement("div");h.className="dh";
+ h.innerHTML='<b>📁 Link-Verzeichnis</b><span class="dmx">Links aus dem Browser (Adressleiste oder Seite) auf eine Gruppe ziehen</span><button id="dgadd" type="button">＋ Gruppe</button><button id="dtog" type="button">'+(open?"▾":"▸")+'</button>';
+ el.appendChild(h);
+ h.querySelector("#dtog").onclick=()=>{try{localStorage.setItem(K+"-diropen",open?"0":"1")}catch(e){}drawDir()};
+ h.querySelector("#dgadd").onclick=()=>{const n=(prompt("Name der neuen Gruppe:")||"").trim();if(n){D.push({id:uid(),n,l:[]});saveD();drawDir()}};
+ if(!open)return;
+ const w=document.createElement("div");w.className="dgs";
+ D.forEach(G=>{
+  const g=document.createElement("div");g.className="dg";g.dataset.grp=G.id;
+  g.innerHTML='<div class="dgh"><span class="dgn" title="Umbenennen">'+esc(G.n)+'</span><small>'+G.l.length+'</small><b class="dgx" title="Leere Gruppe löschen">✕</b></div>';
+  g.querySelector(".dgn").onclick=()=>{const n=(prompt("Gruppe umbenennen:",G.n)||"").trim();if(n){G.n=n;saveD();drawDir()}};
+  g.querySelector(".dgx").onclick=()=>{if(G.l.length){toast("Die Gruppe ist nicht leer – zuerst die Links entfernen oder verschieben");return}if(D.length<2){toast("Mindestens eine Gruppe bleibt bestehen");return}D=D.filter(x=>x!==G);saveD();drawDir()};
+  G.l.forEach(l=>{
+   const r=document.createElement("div");r.className="dl";r.draggable=true;
+   const hh=host(l.u);
+   r.innerHTML=(hh?'<img alt="" src="https://www.google.com/s2/favicons?domain='+esc(hh)+'&sz=32" onerror="this.style.visibility=\'hidden\'">':'<span style="width:16px"></span>')+'<a href="'+esc(l.u)+'" target="_blank" rel="noopener" draggable="false" title="'+esc(l.u)+'">'+esc(l.n)+'</a><b data-a="e" title="Umbenennen">✎</b><b data-a="d" title="Ins Archiv">✕</b>';
+   r.onclick=e=>{const b=e.target.closest("[data-a]");if(!b)return;if(b.dataset.a==="e"){const n=(prompt("Name:",l.n)||"").trim();if(n){l.n=n.slice(0,70);saveD();drawDir()}}else trashLink(G.id,l.id)};
+   r.ondragstart=e=>{dragLk={g:G.id,id:l.id};e.dataTransfer.effectAllowed="move";e.dataTransfer.setData("text/x-dlink",l.id)};
+   r.ondragend=()=>{dragLk=null};
+   g.appendChild(r)});
+  if(!G.l.length){const p=document.createElement("div");p.className="dgp";p.textContent="Link hierher ziehen";g.appendChild(p)}
+  g.ondragover=e=>{const t=[...(e.dataTransfer.types||[])];if(dragLk||(!dragId&&(t.includes("text/uri-list")||t.includes("text/plain")||t.includes("text/html")))){e.preventDefault();g.classList.add("over")}};
+  g.ondragleave=e=>{if(!g.contains(e.relatedTarget))g.classList.remove("over")};
+  g.ondrop=e=>{g.classList.remove("over");if(dragId)return;const dt=e.dataTransfer;
+   const u=(dt.getData("text/uri-list")||dt.getData("text/plain")||"").split(/\r?\n/).map(s=>s.trim()).find(s=>/^https?:\/\//i.test(s));
+   if(!dragLk&&!u)return; // z. B. Dateien: normale Verarbeitung
+   e.preventDefault();e.stopPropagation();
+   if(dragLk){const src=D.find(x=>x.id===dragLk.g),it=src&&src.l.find(l=>l.id===dragLk.id);dragLk=null;if(it&&src!==G){src.l=src.l.filter(l=>l!==it);G.l.push(it);saveD();drawDir()}return}
+   dirAdd(G.id,u,htmlTitle(dt))};
+  w.appendChild(g)});
+ el.appendChild(w)}
+
+/* ---------- Sync (Datei im OneDrive) und Teilen ---------- */
+function touch(){if(!READY)return;try{localStorage.setItem(K+"-upd",String(Date.now()))}catch(e){}syQueue()}
+const getUpd=()=>+localStorage.getItem(K+"-upd")||0;
+const bundle=()=>({v:2,u:getUpd(),L,D,AR});
+const SY={h:null,ok:false,t:null};
+const syStat=m=>{const e=$("syS");if(e)e.textContent=m};
+const idb=()=>new Promise((res,rej)=>{const r=indexedDB.open("meine-links-sync",1);r.onupgradeneeded=()=>r.result.createObjectStore("k");r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});
+const idbGet=async k=>{const d=await idb();return new Promise(r=>{const q=d.transaction("k").objectStore("k").get(k);q.onsuccess=()=>r(q.result);q.onerror=()=>r(null)})};
+const idbSet=async(k,v)=>{const d=await idb();return new Promise(r=>{const t=d.transaction("k","readwrite");v==null?t.objectStore("k").delete(k):t.objectStore("k").put(v,k);t.oncomplete=()=>r()})};
+function syQueue(){if(!SY.h||!SY.ok)return;clearTimeout(SY.t);SY.t=setTimeout(syPush,900)}
+async function syPush(){try{if(!getUpd())localStorage.setItem(K+"-upd",String(Date.now()));const w=await SY.h.createWritable();await w.write(JSON.stringify(bundle()));await w.close();syStat("✔ Synchronisiert "+new Date().toLocaleTimeString("de-CH")+" · Datei: "+SY.h.name)}catch(e){SY.ok=false;syStat("✖ Schreiben nicht möglich – Sync bitte neu aktivieren");syBanner()}}
+function adopt(j){L=(j.L||[]).map(x=>x.t?x:{...x,t:"tile"});if(j.D&&j.D.length)D=j.D;AR=j.AR||[];
+ try{localStorage.setItem(K,JSON.stringify(L));localStorage.setItem(K+"-dir",JSON.stringify(D));localStorage.setItem(K+"-arch",JSON.stringify(AR));localStorage.setItem(K+"-upd",String(j.u||Date.now()))}catch(e){}
+ draw();drawDir();updArc()}
+async function syPull(){try{const f=await SY.h.getFile(),txt=(await f.text()).trim();
+  if(!txt){await syPush();return}
+  const j=JSON.parse(txt);if(!Array.isArray(j.L)){syStat("✖ Die Datei hat ein unbekanntes Format");return}
+  if((j.u||0)>getUpd()){adopt(j);syStat("⬇ Neuere Daten aus der Datei übernommen "+new Date().toLocaleTimeString("de-CH"));toast("☁ Neuere Daten aus der Sync-Datei übernommen")}
+  else if((j.u||0)<getUpd())await syPush();
+  else syStat("✔ Synchron · Datei: "+SY.h.name)}catch(e){syStat("✖ Lesen nicht möglich: "+(e.message||e))}}
+function syBanner(){const b=$("syb");b.hidden=false;b.innerHTML='<button type="button">☁ Sync mit «'+esc(SY.h?SY.h.name:"Datei")+'» aktivieren (hier klicken)</button>';
+ b.firstChild.onclick=async()=>{try{if(await SY.h.requestPermission({mode:"readwrite"})==="granted"){SY.ok=true;b.hidden=true;await syPull()}else toast("Zugriff nicht erteilt")}catch(e){toast("Zugriff nicht möglich: "+e.message)}}}
+async function syInit(){if(!window.showSaveFilePicker){syStat("Wird von diesem Browser nicht unterstützt (Edge/Chrome nötig)");return}
+ try{SY.h=await idbGet("h")}catch(e){}
+ if(!SY.h){syStat("Nicht verbunden");return}
+ try{if(await SY.h.queryPermission({mode:"readwrite"})==="granted"){SY.ok=true;await syPull()}else{syStat("Zugriff muss bestätigt werden");syBanner()}}catch(e){syBanner()}}
+async function syConnect(){if(!window.showSaveFilePicker){alert("Dieser Browser unterstützt das nicht. Bitte Edge oder Chrome verwenden.");return}
+ try{const h=await showSaveFilePicker({suggestedName:"meine-links-daten.json",types:[{description:"Meine-Links-Daten",accept:{"application/json":[".json"]}}]});
+  SY.h=h;SY.ok=true;await idbSet("h",h);$("syb").hidden=true;await syPull();toast("☁ Sync verbunden: "+h.name)}catch(e){if(e.name!=="AbortError")toast("Verbinden fehlgeschlagen: "+e.message)}}
+async function syOff(){SY.h=null;SY.ok=false;try{await idbSet("h",null)}catch(e){}syStat("Nicht verbunden");$("syb").hidden=true}
+const syFocus=()=>{if(!document.hidden&&SY.h&&SY.ok)syPull()};
+document.addEventListener("visibilitychange",syFocus);window.addEventListener("focus",syFocus);
+$("syc").onclick=syConnect;$("syx").onclick=syOff;
+
+const b64u=buf=>{let s="";const u=new Uint8Array(buf);for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode.apply(null,u.subarray(i,i+8192));return btoa(s).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")};
+async function pack(o){const st=new Blob([JSON.stringify(o)]).stream().pipeThrough(new CompressionStream("deflate-raw"));return b64u(await new Response(st).arrayBuffer())}
+async function unpack(s){const bin=atob(s.replace(/-/g,"+").replace(/_/g,"/")),u8=Uint8Array.from(bin,c=>c.charCodeAt(0));const st=new Blob([u8]).stream().pipeThrough(new DecompressionStream("deflate-raw"));return JSON.parse(await new Response(st).text())}
+const strip=x=>x.i&&x.i.startsWith("data:")&&x.i.length>3000?{...x,i:""}:x;
+const parseShare=t=>{t=(t||"").trim();const m=t.match(/#share=([A-Za-z0-9_-]+)/)||t.match(/MLK1:([A-Za-z0-9_-]+)/);return m?m[1]:""};
+let shLink="",shCode="";
+async function openShare(){const c=await pack({v:2,L:L.map(strip),D});shCode="MLK1:"+c;
+ const base=/^https?:/.test(location.protocol)?location.origin+location.pathname:"";shLink=base?base+"#share="+c:"";
+ $("shO").value=(shLink?"Link:\n"+shLink+"\n\n":"")+"Code (in «Meine Links» einfügen: ⋯ → Teilen / Einlesen):\n"+shCode;
+ $("shcl").disabled=!shLink;$("shI").value="";$("dsh").showModal()}
+async function doImport(mode){const raw=parseShare($("shI").value);if(!raw){alert("Kein gültiger Link oder Code gefunden.");return}
+ let j;try{j=await unpack(raw)}catch(e){alert("Der Code ist nicht lesbar.");return}
+ if(!Array.isArray(j.L)){alert("Unbekanntes Format.");return}
+ if(mode==="replace"){if(!confirm("Alles auf diesem Computer durch den erhaltenen Stand ersetzen?"))return;L=j.L.map(x=>x.t?x:{...x,t:"tile"});if(j.D&&j.D.length)D=j.D}
+ else{const keyOf=x=>isLine(x)?"L:"+(x.n||""):(x.app?"A:"+x.app:"U:"+x.u),have=new Set(L.map(keyOf));
+  j.L.forEach(x=>{if(!have.has(keyOf(x))){if(L.some(y=>y.id===x.id))x={...x,id:uid()};L.push(x);have.add(keyOf(x))}});
+  (j.D||[]).forEach(g=>{let G=D.find(x=>x.n===g.n);if(!G){G={id:uid(),n:g.n,l:[]};D.push(G)}g.l.forEach(l=>{if(!D.some(x=>x.l.some(y=>y.u===l.u)))G.l.push({id:uid(),n:l.n,u:l.u})})})}
+ save();saveD();draw();drawDir();$("dsh").close();toast("✔ Übernommen")}
+$("sh").onclick=()=>{$("dm").close();openShare()};$("shx").onclick=()=>$("dsh").close();
+$("shm").onclick=()=>doImport("merge");$("shr").onclick=()=>doImport("replace");
+const cp=async t=>{try{await navigator.clipboard.writeText(t);toast("✔ Kopiert")}catch(e){$("shO").select();toast("Bitte mit Strg+C kopieren")}};
+$("shcl").onclick=()=>cp(shLink);$("shcc").onclick=()=>cp(shCode);
+
+/* ---------- Programme starten ---------- */
+function launch(name){toast("Starte «"+name.replace(/\.(lnk|url|vbs)$/i,"")+"» …  (tut sich nichts: ⋯ → Hilfe)");location.href="meinelinks://start?name="+encodeURIComponent(name)}
+
+/* ---------- Kachel bearbeiten ---------- */
+function edit(id){editId=id;const t=L.find(x=>x.id===id)||{n:"",u:"https://",i:"",app:""};$("dt").textContent=id?"Kachel bearbeiten":"Neue Kachel";$("fn").value=t.n;$("fu").value=t.u||"";$("fa").value=t.app||"";$("fi").value=(t.i&&t.i.startsWith("data:"))?"":(t.i||"");$("fd").style.display=id?"":"none";$("dlg").showModal()}
+$("add").onclick=()=>edit(null);$("fc").onclick=()=>$("dlg").close();
+$("fd").onclick=()=>{trash(editId);$("dlg").close()};
+$("f").onsubmit=e=>{const n=$("fn").value.trim(),u=$("fu").value.trim(),app=$("fa").value.trim(),im=$("fi").value.trim();
+ if(!u&&!app){e.preventDefault();alert("Bitte eine Adresse ODER eine Programm-Verknüpfung angeben.");return}
+ if(editId){const t=L.find(x=>x.id===editId);const keep=t.i&&t.i.startsWith("data:")&&!im;Object.assign(t,{n,u:app?"":u,app,i:keep?t.i:im})}
+ else L.push({id:uid(),t:"tile",n,u:app?"":u,app,s:1,i:im});save();draw()};
+
+/* ---------- Linie gestalten ---------- */
+function prev(){const w=+$("ln_w").value,s=$("ln_s").value,c=$("ln_c").value,n=$("ln_n").value;
+ $("lprev").innerHTML='<div class="ln" style="margin:0;cursor:default"><span class="lt" style="color:'+esc(c)+'">'+esc(n)+'</span><i class="rule" style="border-top:'+(s==="double"?Math.max(w,3):w)+'px '+s+' '+esc(c)+'"></i></div>'}
+["ln_n","ln_c","ln_w","ln_s"].forEach(i=>$(i).addEventListener("input",prev));
+function editLine(id){editLineId=id;const t=L.find(x=>x.id===id)||{n:"",c:"#2f80c7",w:2,st:"solid"};
+ $("ldt").textContent=id?"Linie gestalten":"Neue Linie";$("ln_n").value=t.n||"";$("ln_c").value=t.c||"#2f80c7";$("ln_w").value=String(t.w||2);$("ln_s").value=t.st||"solid";$("ld").style.display=id?"":"none";prev();$("dl").showModal()}
+$("addl").onclick=()=>editLine(null);$("lc").onclick=()=>$("dl").close();
+$("ld").onclick=()=>{trash(editLineId);$("dl").close()};
+$("fl2").onsubmit=()=>{const v={n:$("ln_n").value.trim(),c:$("ln_c").value,w:+$("ln_w").value,st:$("ln_s").value};
+ if(editLineId)Object.assign(L.find(x=>x.id===editLineId),v);else L.push({id:uid(),t:"line",fold:false,...v});save();draw()};
+
+/* ---------- Links einfügen ---------- */
+function nameOf(u){const h=host(u);return h?h.split(".").slice(-2,-1)[0].replace(/^./,c=>c.toUpperCase()):"Link"}
+function addUrl(u,title,at){u=u.trim();if(!/^(https?|file):/i.test(u))return false;if(L.some(x=>x.u===u))return false;const it={id:uid(),t:"tile",n:(title||nameOf(u)).slice(0,40),u,s:1,i:""};if(at==null)L.push(it);else L.splice(at,0,it);save();draw();return true}
+function addFromBox(){const v=$("lu").value.trim();if(!v)return;let u=v;if(!/^(https?|file):/i.test(u))u="https://"+u;const ok=addUrl(u);$("lu").value="";$("lu").placeholder=ok?"✔ Hinzugefügt – nächsten Link einfügen …":"Link ist schon vorhanden oder ungültig"}
+$("qa").onsubmit=e=>{e.preventDefault();addFromBox()};
+$("lu").addEventListener("paste",()=>setTimeout(()=>{if(/^(https?|file):\/\//i.test($("lu").value.trim()))addFromBox()},30));
+$("q").oninput=draw;
+
+/* ---------- Dateien von aussen hineinziehen (Desktop-Verknüpfungen, Bilder, Links) ---------- */
+const isFileDrag=e=>[...(e.dataTransfer&&e.dataTransfer.types||[])].includes("Files");
+function toIcon(file){return new Promise(r=>{const im=new Image(),u=URL.createObjectURL(file);im.onload=()=>{const c=document.createElement("canvas");c.width=c.height=128;const x=c.getContext("2d"),s=Math.min(128/im.width,128/im.height);x.drawImage(im,(128-im.width*s)/2,(128-im.height*s)/2,im.width*s,im.height*s);URL.revokeObjectURL(u);r(c.toDataURL("image/png"))};im.onerror=()=>{URL.revokeObjectURL(u);r("")};im.src=u})}
+function placeIndex(e){const el=e.target.closest&&e.target.closest("[data-id],[data-after]");if(!el)return L.length;
+ if(el.dataset.id){const i=L.findIndex(x=>x.id===el.dataset.id);return i<0?L.length:(isLine(L[i])?i+1:i)}
+ return endIdx(el.dataset.after)}
+document.addEventListener("dragover",e=>{e.preventDefault();document.body.classList.toggle("filedrag",!dragId&&isFileDrag(e))});
+document.addEventListener("dragleave",e=>{if(!e.relatedTarget)document.body.classList.remove("filedrag")});
+document.addEventListener("drop",async e=>{
+ e.preventDefault();document.body.classList.remove("filedrag");if(dragId||dragLk)return;
+ const dt=e.dataTransfer,files=[...(dt.files||[])];let at=placeIndex(e),added=0;const skipped=[];
+ const onTile=e.target.closest&&e.target.closest(".t[data-id]");
+ if(files.length){
+  for(const f of files){const nm=f.name,low=nm.toLowerCase();
+   if(/\.(lnk|vbs)$/.test(low)){const n=nm.replace(/\.(lnk|vbs)$/i,"");if(L.some(x=>x.app===nm)){skipped.push(n+" (schon vorhanden)");continue}L.splice(at++,0,{id:uid(),t:"tile",n,u:"",app:nm,s:1,i:""});added++}
+   else if(low.endsWith(".url")){const m=(await f.text()).match(/^URL=(.+)$/mi);if(m&&addUrl(m[1].trim(),nm.replace(/\.url$/i,""),at)){at++;added++}else skipped.push(nm)}
+   else if(f.type.startsWith("image/")){
+    if(onTile){const t=L.find(x=>x.id===onTile.dataset.id),ic=await toIcon(f);if(t&&ic){t.i=ic;added++}else skipped.push(nm)}else skipped.push(nm+" (Bild auf eine Kachel ziehen)")}
+   else skipped.push(nm)}
+  save();draw();
+  toast(added?("✔ "+added+" hinzugefügt"+(skipped.length?" · nicht übernommen: "+skipped.join(", "):"")):("Nicht übernommen: "+skipped.join(", ")+" – bitte die Verknüpfung (.lnk) vom Desktop ziehen"));
+  return}
+ const txt=(dt.getData("text/uri-list")||dt.getData("text/plain")||"").split(/\r?\n/).find(s=>/^https?:\/\//i.test(s.trim()));
+ if(txt){toast(addUrl(txt,"",at)?"✔ Link hinzugefügt":"Link ist schon vorhanden")}
+});
+
+/* ---------- Dunkel / Sicherung ---------- */
+$("dk").onclick=()=>{const d=document.documentElement.toggleAttribute("data-dark");localStorage.setItem(K+"-dk",d?"1":"")};if(localStorage.getItem(K+"-dk"))document.documentElement.setAttribute("data-dark","");
+$("more").onclick=()=>$("dm").showModal();$("cl").onclick=()=>$("dm").close();
+$("ex").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(L,null,1)],{type:"application/json"}));a.download="meine-links.json";a.click()};
+$("im").onclick=()=>$("fl").click();$("fl").onchange=async e=>{try{const j=JSON.parse(await e.target.files[0].text());
+ if(Array.isArray(j)&&j.every(x=>x.n!=null&&(x.t==="line"||x.u||x.app))){L=j.map((x,i)=>x.t==="line"?{id:x.id||"i"+i,t:"line",n:x.n||"",c:x.c||"#2f80c7",w:+x.w||2,st:x.st||"solid",fold:!!x.fold}:{id:x.id||"i"+i,t:"tile",n:x.n,u:x.u||"",app:x.app||"",s:[1,2,3].includes(x.s)?x.s:1,i:x.i||""});save();draw();$("dm").close()}else throw 0}catch(x){alert("Datei nicht lesbar")}};
+L=L.map(x=>x.t?x:{...x,t:"tile"});
+// Neue Standard-Kacheln werden genau einmal ergänzt (wenn du sie löschst, kommen sie nicht wieder)
+(function(){
+ const TANZ="data:image/svg+xml,"+encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#ff5f9e'/><stop offset='1' stop-color='#6a2cf0'/></linearGradient></defs><rect width='128' height='128' rx='28' fill='url(#g)'/><g fill='#fff'><circle cx='46' cy='32' r='9'/><path d='M46 44c-8 0-11 7-10 15l2 8-16 32c18 10 42 10 58 0L64 67l2-8c1-8-3-15-12-15z'/><circle cx='88' cy='30' r='9'/><path d='M88 42c-8 0-12 6-12 14v28h7v22h10V84h7V56c0-8-4-14-12-14z'/></g><path d='M62 60l16-6' stroke='#fff' stroke-width='5' stroke-linecap='round'/><g fill='#ffe27a'><circle cx='22' cy='34' r='5'/><path d='M26 34V14l12 3v5l-7-2v14z'/></g></svg>");
+ const FRITZ="data:image/svg+xml,"+encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'><rect width='128' height='128' rx='28' fill='#e2001a'/><g fill='none' stroke='#fff' stroke-width='6' stroke-linecap='round'><path d='M40 40a34 34 0 0 1 48 0'/><path d='M50 51a20 20 0 0 1 28 0'/></g><circle cx='64' cy='61' r='4' fill='#fff'/><rect x='22' y='72' width='84' height='28' rx='8' fill='#fff'/><circle cx='38' cy='86' r='4' fill='#e2001a'/><circle cx='52' cy='86' r='4' fill='#e2001a'/><rect x='70' y='83' width='26' height='6' rx='3' fill='#e2001a'/></svg>");
+ const NEU=[["n_chatgpt","ChatGPT","https://chatgpt.com"],["n_icloud","iCloud (me.com)","https://www.icloud.com"],["n_zattoo","Zattoo","https://zattoo.com"],["n_prime","Prime Video","https://www.primevideo.com"],["n_netflix","Netflix","https://www.netflix.com"],["n_gsuche","Google Suche","https://www.google.com"],["n_claude","Claude","https://claude.ai","","","sec2"],["n_openrouter","OpenRouter","https://openrouter.ai","","","sec2"],["n_learning","LearningView","https://www.learningview.org"],["n_tanz","Tanz","","Tanz.vbs",TANZ,"sec1"],["n_fritz","FRITZ!Box (Router)","http://fritz.box","",FRITZ,"^sec1"],["n_edge","Edge","","Microsoft Edge.lnk","https://www.google.com/s2/favicons?domain=microsoft.com/edge&sz=128"]];
+ let seen=[];try{seen=JSON.parse(localStorage.getItem(K+"-seen")||"[]")}catch(e){}
+ let ch=false;NEU.forEach(([id,n,u,app,ic,sec])=>{if(seen.includes(id))return;seen.push(id);ch=true;if(app?L.some(x=>x.app===app):L.some(x=>x.u&&host(x.u)===host(u)))return;const top=!!sec&&sec[0]==="^",sid=top?sec.slice(1):sec;L.splice(sid&&L.some(x=>x.id===sid)?(top?L.findIndex(x=>x.id===sid)+1:endIdx(sid)):(top?0:L.length),0,{id,t:"tile",n,u,app:app||"",s:1,i:ic||""})});
+ if(ch){save();try{localStorage.setItem(K+"-seen",JSON.stringify(seen))}catch(e){}}})();
+// Einmalige Gliederung in Abschnitte (nur wenn du noch keine eigenen Linien angelegt hast)
+(function(){if(localStorage.getItem(K+"-struct1"))return;try{localStorage.setItem(K+"-struct1","1")}catch(e){}
+ if(L.some(isLine))return;
+ const S=[{n:"Schule & Organisation",c:"#2f80c7",k:["fritz.box","classnet.ch","learningview.org","outlook.office.com","mail.google.com","icloud.com","Tanz.vbs"]},
+  {n:"Suchmaschinen & KI",c:"#7b3fe4",k:["google.com","chatgpt.com","claude.ai","openrouter.ai","Microsoft Edge.lnk"]},
+  {n:"Film & Video",c:"#d6362f",k:["youtube.com","netflix.com","primevideo.com","zattoo.com"]},
+  {n:"Weiteres",c:"#6a7f92",k:[]}];
+ const key=x=>x.app||host(x.u),rest=[...L],out=[];
+ S.forEach((s,i)=>{out.push({id:"sec"+(i+1),t:"line",n:s.n,c:s.c,w:3,st:"solid",fold:false});
+  s.k.forEach(k=>{for(let j=0;j<rest.length;j++)if(key(rest[j])===k){out.push(rest.splice(j,1)[0]);j--}});
+  if(i===S.length-1)out.push(...rest)});
+ L=out;save()})();
+// Programme dieses Computers (Desktop-Verknüpfungen mit Symbol), einmalig ergänzen
+(function(){if(localStorage.getItem(K+"-progs1")||!window.PROGS||!PROGS.length)return;try{localStorage.setItem(K+"-progs1","1")}catch(e){}
+ const hasApp=new Set(L.filter(x=>x.app).map(x=>x.app));
+ // Abschnitt «Programme» vor «Weiteres» anlegen (falls Gliederung vorhanden und noch nicht da)
+ if(L.some(isLine)&&!L.some(x=>x.id==="sec5")){const i=L.findIndex(x=>x.id==="sec4");L.splice(i<0?L.length:i,0,{id:"sec5",t:"line",n:"Programme",c:"#1f9d6b",w:3,st:"solid",fold:false})}
+ PROGS.forEach(p=>{if(hasApp.has(p.app))return;const it={id:"p_"+p.app.replace(/\W+/g,"").slice(0,24)+Math.random().toString(36).slice(2,5),t:"tile",n:p.n,u:"",app:p.app,s:1,i:p.ic||""};
+  const sec=L.some(x=>x.id===p.s)?p.s:"";L.splice(sec?endIdx(sec):L.length,0,it)});
+ save()})();
+updArc();drawDir();
+draw();
+READY=true;
+syInit();
+if(/#share=/.test(location.hash)){$("shO").value="";$("shI").value=location.hash;$("shcl").disabled=true;$("dsh").showModal();try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}}
+// Fenstergrösse wird NICHT mehr erzwungen: Startgrösse/-position kommen von der Desktop-Verknüpfung; am Rand ziehen ändert die Grösse, die Kacheln passen sich an.
+</script></body></html>
